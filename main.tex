@@ -1,0 +1,435 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\diam}{\operatorname{diam}}
+
+\title[The cluster density of planar percolation at criticality]{On the cluster density of planar percolation at criticality: the \texorpdfstring{$8/3$}{8/3} exponent, large clusters, and an inconsistency in a proposed proof of the singularity}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $\kappa(p)=\E_p(|C|^{-1})$ be the number of occupied clusters per site of site percolation on the triangular lattice. Beffara and Duminil-Copin asked for a proof that $\kappa(p)$ behaves like $|1/2-p|^{2+\alpha+o(1)}$ with $\alpha=-2/3$. As printed, this would force $\kappa(p)\to0$, which is impossible since $\kappa(p)\ge p(1-p)^6$; the intended statement concerns the singular part, with exponent $2-\alpha=8/3$, as in the scaling form of Mertens, Jensen and Ziff, and it remains open. We record three results around it. First, we give a self-contained proof that $\kappa$ is differentiable at $p_c=1/2$ (a special case of a theorem of Aizenman, Kesten and Newman), so that the Sykes--Essam relation gives $\kappa'(1/2)=-1/4$ (the value found by Mertens, Jensen and Ziff), and the expected number of distinct occupied clusters of $\T\setminus\{0\}$ adjacent to the origin at $p_c$ equals $5/4$; combined with a remark of Kesten, this gives $\kappa\in C^2[0,1]$; if the upper bound on $\kappa'''$ claimed by Zhang holds, then $\kappa$ differs from its second-order Taylor polynomial at $1/2$ by at most $|p-1/2|^{8/3+o(1)}$. Second, the density of finite clusters of diameter at least $R$ is of order $R^{-2}$ for all $R$ up to the near-critical length $L(p)$, so the clusters of diameter of order $L(p)$ contribute $|p-1/2|^{8/3+o(1)}$ to $\kappa$; this does not control the full remainder. Third, Proposition~2 of Zhang's preprint (arXiv:math/0301160v6), with its order-independent constant $C^k$, implies that $\kappa'''$ is bounded near $1/2$, contradicting the lower bound of the same paper whose proof uses it.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Consider site percolation on the triangular lattice $\T$: each site is occupied with probability $p$, independently. Let $C(x)$ be the occupied cluster of $x$ (empty if $x$ is vacant), and
+\[
+ \kappa(p)=\E_p\big(|C(0)|^{-1};\ 1\le|C(0)|<\infty\big),
+\]
+the zero-field free energy, which is also the almost sure limit of the number of occupied clusters per site in large boxes~\cite{Gri76},~\cite[Theorem~9.1]{Kes82}; an unoccupied origin and the infinite cluster contribute $0$, as in~\cite[(1.2)]{Zha20} and~\cite[(9.12)]{Kes82}. The critical point is $p_c=1/2$, and we write $t=p-1/2$.
+
+In the open questions of their survey, Beffara and Duminil-Copin ask~\cite[Section~5, Question~1, p.~44]{BDC13}: \emph{``Prove that the mean number of clusters per site $\kappa(p)=\E_p(|C|^{-1})$ behaves like $|1/2-p|^{2+\alpha+o(1)}$, where $C$ is the cluster at the origin and $\alpha=-2/3$.''} With $\alpha=-2/3$ the printed exponent is $2+\alpha=4/3>0$, so the statement as printed would force $\kappa(p)\to0$ as $p\to1/2$, whereas $\kappa(p)\ge p(1-p)^6$ (Proposition~\ref{prop:isolated}) and $\kappa(1/2)=0.017625277368(2)$~\cite[Table~I]{MJZ17}. The intended statement is the standard hyperscaling prediction for the singular part of $\kappa$: in the form of Mertens, Jensen and Ziff~\cite[eq.~(2)]{MJZ17},
+\begin{equation}\label{eq:MJZ}
+ \kappa(p)=A_0+B_0t+C_0t^2+\mathcal A^\pm|t|^{2-\alpha}+\dots,\qquad 2-\alpha=2\nu=\tfrac83 ,
+\end{equation}
+see also~\cite{ZFA97} and the formulation $\kappa'''(p)\approx|p-p_c|^{-1-\alpha}$ in~\cite[(1.6), (1.9)]{Zha20}. We read the printed $2+\alpha$ as a misprint for $2-\alpha$, with ``$\kappa$'' standing for its singular part; Conjecture~\ref{conj:main} states the corrected question, which remains open. We prove the following.
+
+\begin{itemize}
+\item Lemma~\ref{lem:C1}: $\kappa$ is differentiable at $1/2$ and $\kappa'$ is continuous there; with the Sykes--Essam relation this gives $\kappa'(1/2)=-1/4$, and it gives the identity $\E_{1/2}N(0)=5/4$ for the number $N(0)$ of distinct occupied clusters of $\T\setminus\{0\}$ adjacent to the origin. Corollary~\ref{cor:C2}: with a remark of Kesten, $\kappa$ is twice continuously differentiable on $[0,1]$.
+\item Proposition~\ref{prop:conditional}: if Zhang's upper bound $|\kappa'''(p)|\le|t|^{-1/3+o(1)}$ holds, then $|\kappa(1/2+t)-\kappa(1/2)+t/4-\kappa''(1/2)t^2/2|\le|t|^{8/3+o(1)}$.
+\item Lemma~\ref{lem:large} and Corollary~\ref{cor:large}: the density $\kappa_{\ge R}(p)$ of finite clusters of diameter at least $R$ satisfies $cR^{-2}\le\kappa_{\ge R}(p)\le C'R^{-2}$ for $1\le R\le L(p)$, so $\kappa_{\ge L(p)}(p)=|t|^{8/3+o(1)}$.
+\item Theorem~\ref{thm:zhang} and Corollary~\ref{cor:zhang}: Proposition~2 of~\cite{Zha20}, with a constant $C^k$ for all orders $k$, implies that $\kappa'''$ is bounded on $[1/4,3/4]\setminus\{1/2\}$; hence it cannot hold together with the lower bound in the theorem of~\cite{Zha20}, whose proof uses it.
+\end{itemize}
+
+\subsection*{Relation to prior work}
+The value $B_0=\kappa'(1/2)=\phi'(1/2)/2=-1/4$ for the triangular lattice, its numerical confirmation $-0.2500006(3)$, the scaling form~\eqref{eq:MJZ} and the equality $\mathcal A^+=\mathcal A^-$ in two dimensions are in~\cite[eqs.~(2), (5) and Table~I]{MJZ17}; the derivation there does not cite the differentiability of $\kappa$ at $p_c$, which follows from~\cite{AKN87}. The matching relation $\kappa(p)-\kappa(1-p)=p-3p^2+2p^3$ is due to Sykes and Essam~\cite{SE64} and was proved for matching pairs of periodic planar graphs by Kesten~\cite[Theorem~9.2]{Kes82}. Kesten also proved that $\kappa$ is analytic for $p\ne p_H$~\cite[Theorem~9.3]{Kes82} (the hypotheses hold for the triangular lattice by~\cite[Section~3.4, Application~(i), pp.~52--53]{Kes82}) and that $\kappa$ is twice continuously differentiable on $[0,1]$ for the square-lattice graphs $\mathcal G_0,\mathcal G_1,\mathcal G_0^*,\mathcal G_1^*$~\cite[Theorem~9.4]{Kes82}; Grimmett~\cite{Gri81} proved that $\kappa$ is once differentiable for site percolation on the square lattice, with a formula for $\kappa'$, and stated that similar results hold for certain other planar lattices. Aizenman, Kesten and Newman~\cite{AKN87} proved that the mean number of clusters per site is continuously differentiable for independent translation-invariant site and bond models in every dimension (see also the summary in~\cite[Section~1]{JZG11}); for the triangular lattice the formula $\kappa'(p)=1-\lim_n\E_pN_n(0)$, $p\le1/2$ (with $N_n$ defined in boxes rather than on tori), is written in~\cite[(3.1)--(3.2)]{Zha20}, with references to~\cite{AKN87} and~\cite[Theorem~4.3]{Gri81}. Theorem~9.4 of~\cite{Kes82} is stated only for the four graphs above, but Remark~(iii) after it gives two continuous derivatives on $[0,p_H)$ with finite limits as $p\uparrow p_H$, and its argument for the self-matching graph $\mathcal G_1$ reduces the continuity of $\kappa''$ at $p_H$ to that of $\kappa'$. For the triangular lattice this yields the twice-differentiability recalled in~\cite[p.~3]{Zha20}; we record it as Corollary~\ref{cor:C2}. The near-critical length $L(p)$, the crossing estimates below it and the relation $L(p)=|t|^{-4/3+o(1)}$ are due to Kesten~\cite{Kes87} with the arm exponents of Smirnov and Werner~\cite{SW01}; we use them in the form of Nolin~\cite[eq.~(3.4), Propositions~4 and~32, Theorem~20]{Nol08} (see also~\cite[Theorem~4.8 and (19)]{BDC13}). The claimed bounds on $\kappa'''$ are the theorem of~\cite{Zha20} (arXiv version~6, 2020, not published in a journal), whose Proposition~2 and Remark~4 are the subject of Section~\ref{sec:zhang}.
+
+\subsection*{What is new}
+Theorem~\ref{thm:zhang} and Corollary~\ref{cor:zhang} are new; they identify an inconsistency between Proposition~2 and the lower bound of the theorem in~\cite{Zha20}. Lemma~\ref{lem:large} is a direct combination of the near-critical crossing estimates with the van den Berg--Kesten inequality; it is a density form of the bounds on the number of spanning clusters at criticality~\cite{Aiz97} and below the correlation length~\cite{BCKS01} (compare~\cite[Proposition~5.1]{BCKS01}: for bond percolation on $\Z^d$, the expected number of clusters of a box of side $n$ whose sizes lie between $s(m)$ and $s(km)$, where $s(m)=(2m)^d\pi_m(p_c)$ and $\pi_m$ is the one-arm probability, is of order $(n/m)^d$ when $\sigma_1m\le\min(L_0(p),n)$ and $k\ge\sigma_1$, with $L_0(p)$ their correlation length and $\sigma_1$ a constant; its hypotheses (their (4.1), which follows from Postulates~(I)--(II), and Postulates~(III)--(IV)) hold for $d=2$ by~\cite[Theorem~3.6]{BCKS01}; Lemma~\ref{lem:large} is the corresponding statement for site percolation on $\T$, with diameter in place of size), and a rigorous counterpart, for the large clusters only, of the heuristic that the singular part of $\kappa$ is of order $\xi^{-2}$~\cite{MJZ17}. Lemma~\ref{lem:C1} is a self-contained proof, for $\T$, of a special case of the continuous differentiability of $\kappa$ proved in~\cite{AKN87}, with Grimmett's formula~\cite{Gri81} for $\kappa'$ (written for $\T$ in~\cite[(3.2)]{Zha20}); at $p_c$ it gives the identity $\E_{1/2}N(0)=5/4$, which is not stated explicitly in these references, although it follows at once from~\cite[(3.2)]{Zha20} at $p=1/2$ and $\kappa'(1/2)=-1/4$. Corollary~\ref{cor:C2} combines Lemma~\ref{lem:C1} with Kesten's Remark~(iii) after~\cite[Theorem~9.4]{Kes82}. Proposition~\ref{prop:conditional} is conditional on an unrefereed estimate. The differentiability of $\kappa$ at $p_c$~\cite{AKN87}, the value $\kappa'(1/2)=-1/4$, the exponent $8/3$, the form~\eqref{eq:MJZ}, the positivity of $\kappa(1/2)$ and the observation $\mathcal A^+=\mathcal A^-$ were known; the remark on the printed exponent corrects a misprint.
+
+\section{The cluster density at \texorpdfstring{$p_c$}{pc} and its first derivative}\label{sec:first}
+
+We use oblique coordinates~\cite[Section~2.1]{Nol08}: the sites of $\T$ are the points $a+be^{i\pi/3}$, $(a,b)\in\Z^2$, and $(a,b)$ and $(a',b')$ are adjacent when $(a'-a,b'-b)\in\{\pm(1,0),\pm(0,1),\pm(1,-1)\}$. The lattice of~\cite{Zha20} is the image of this one under $(a,b)\mapsto(a,-b)$, which preserves everything below. Write $\|z\|=\max(|a|,|b|)$ for $z=(a,b)$, $S_n=\{z:\|z\|\le n\}$ (a rhombus with $(2n+1)^2$ sites) and $\partial S_n=\{z:\|z\|=n\}$. Along an edge each coordinate changes by at most one, so every path from $S_m$ to the complement of $S_n$, $m<n$, visits $\partial S_n$. The straight-line drawing of $\T$ is planar, so a path joining a site inside a circuit of $\T$ to a site outside it contains a site of the circuit.
+
+\begin{proposition}\label{prop:isolated}
+For all $p\in[0,1]$, $\kappa(p)\ge p(1-p)^6$. The function $\kappa$ is continuous on $[0,1]$, and $\kappa(1/2)\ge1/128$.
+\end{proposition}
+
+\begin{proof}
+If the origin is occupied and its six neighbours are vacant, then $|C(0)|=1$; this event has probability $p(1-p)^6$ and contributes $1$ to $|C(0)|^{-1}$. For continuity write $\kappa(p)=\sum_{n\ge1}n^{-1}\Pb_p(|C(0)|=n)$; each term is a polynomial in $p$, and the tail $\sum_{n\ge N}$ is at most $1/N$ uniformly in $p$.
+\end{proof}
+
+\begin{remark}\label{rem:num-kappa}
+The value $\kappa(1/2)=0.017625277368(2)$ is the series estimate of~\cite[Table~I]{MJZ17}. Our Monte Carlo estimate on the $1024\times1024$ torus, $100$ samples, is $0.0176212\pm0.0000161$ (one standard error), from \texttt{code/mc\_torus.py} with output \texttt{data/mc\_torus\_p0.5\_L1024.json}; on the torus the finite-size correction at $p_c$ is of order $L^{-2}$~\cite{ZFA97}. The values $p(1-p)^6=1/128$ at $p=1/2$ and the exponents $2+\alpha=4/3$, $2-\alpha=2\nu=8/3$ are checked in \texttt{code/exact\_checks.py} (output \texttt{data/exact\_checks.json}).
+\end{remark}
+
+The matching relation of Sykes and Essam~\cite{SE64}, proved by Kesten~\cite[Theorem~9.2]{Kes82} and stated for the triangular lattice in~\cite[(1.5)]{Zha20} and~\cite[eq.~(4) and the line before eq.~(5)]{MJZ17}, reads
+\begin{equation}\label{eq:SE}
+ \kappa(p)-\kappa(1-p)=\phi(p):=p-3p^2+2p^3=p(1-p)(1-2p),\qquad 0\le p\le1 .
+\end{equation}
+Since $\phi(1/2+t)=-t/2+2t^3$,
+\begin{equation}\label{eq:SEt}
+ \kappa(\tfrac12+t)-\kappa(\tfrac12-t)=-\tfrac t2+2t^3,\qquad 0\le t\le\tfrac12 .
+\end{equation}
+This determines only the odd part of $\kappa$ about $1/2$; in particular it gives $\kappa'(1/2)=-1/4$ only once $\kappa$ is known to be differentiable at $1/2$.
+
+\begin{remark}\label{rem:num-SE}
+\texttt{code/series.py} enumerates the fixed site animals of $\T$ with at most ten sites (counts $1,3,11,44,186,814,3652,16689,77359,362671$, the sequence A001207 of the OEIS) and expands $\kappa(p)=\sum_A p^{|A|}(1-p)^{|\partial A|}$, the sum over animals up to translation, to order $p^{10}$: $\kappa(p)=p-3p^2+2p^3+p^6-p^7+3p^8-4p^9+9p^{10}+O(p^{11})$. The terms from $p^6$ on agree with $\kappa(1-p)$ expanded from the animals of perimeter at most $10$ (these have at most four sites), as~\eqref{eq:SE} requires; output \texttt{data/series\_n10.json}. With the monotone coupling of $p=0.47$ and $p=0.53$ on the $1024\times1024$ torus ($60$ samples) we find $\kappa(0.53)-\kappa(0.47)=-0.0149457\pm0.0000191$, against $\phi(0.53)=-0.014946$ (\texttt{code/mc\_torus.py}, output \texttt{data/mc\_torus\_coupled\_0.47\_0.53\_L1024.json}). The expansion of $\phi(1/2+t)$ and the values $\phi'(1/2)=-1/2$, $\phi''(1/2)=0$, $\phi'''=12$ are checked in \texttt{code/exact\_checks.py}.
+\end{remark}
+
+For a configuration $\omega$ let $N(0)=N(0)(\omega)$ be the number of distinct occupied clusters of the subgraph of $\T$ induced by $\Z^2\setminus\{0\}$ that contain a neighbour of $0$; an infinite cluster is counted once. It does not depend on the state of $0$, and $N(0)\le6$. Put $g(s)=1-\E_sN(0)$.
+
+\begin{lemma}\label{lem:C1}
+\begin{enumerate}
+\item[(i)] For $0\le p<q\le1$, $\kappa(q)-\kappa(p)=\int_p^qg(s)\,ds$.
+\item[(ii)] $g$ is continuous at $1/2$.
+\item[(iii)] $\kappa$ is differentiable at $1/2$ with $\kappa'(1/2)=-1/4$, and $\E_{1/2}N(0)=5/4$. Moreover $\kappa'(p)\to-1/4$ as $p\to1/2$, $p\ne1/2$.
+\end{enumerate}
+\end{lemma}
+
+The formula $\kappa'=1-\E N(0)$ is the analogue of Grimmett's expression for $\kappa'$ on the square lattice~\cite{Gri81}; we give the proof for $\T$.
+
+\begin{proof}
+\emph{Step 1: the torus.} For $n\ge3$ let $\T_n$ be the graph on $(\Z/n\Z)^2$ with the same neighbour vectors taken mod $n$; it is simple and $6$-regular. Let $M_n$ be the number of occupied clusters of $\T_n$ and $K_n(p)=\E_pM_n/n^2$. The graph $\T_n$ is obtained from the subgraph of $\T$ induced by $B_n=\{0,\dots,n-1\}^2$ by adding $4n-1$ edges, and adding an edge lowers the number of clusters by at most one, so $|M_n-M_n^B|\le4n$, where $M_n^B$ is the number of occupied clusters of the induced subgraph on $B_n$. By~\cite[Theorem~9.1]{Kes82}, applied to $\T$ drawn with vertex set $\Z^2$, $M_n^B/n^2\to\kappa(p)$ in $L^1(\Pb_p)$. Hence $K_n(p)\to\kappa(p)$ for every $p\in[0,1]$.
+
+\emph{Step 2: the derivative on the torus.} $K_n$ is a polynomial. For a function $X$ of finitely many sites, $\frac d{dp}\E_pX=\sum_v\E_p[X(\omega^v)-X(\omega_v)]$, where $\omega^v$ and $\omega_v$ are $\omega$ with $v$ set occupied and vacant. Occupying a vacant site $v$ creates one cluster and merges with it the $N_n(v)$ distinct occupied clusters of $\T_n\setminus\{v\}$ adjacent to $v$, so $M_n(\omega^v)-M_n(\omega_v)=1-N_n(v)$. By translation invariance $K_n'(p)=1-\E_pN_n(0)$, and so $K_n(q)-K_n(p)=\int_p^q(1-\E_sN_n(0))\,ds$.
+
+\emph{Step 3: $\E_sN_n(0)\to\E_sN(0)$ for every $s\in[0,1]$.} We first show: $\Pb_s$-almost surely there are no two neighbours $x,y$ of $0$ that both lie in infinite occupied clusters of $\Z^2\setminus\{0\}$ but in different ones. For $s\le1/2$ there is almost surely no infinite occupied cluster at all, since $\theta(s)\le\theta(1/2)=0$~\cite{Har60},~\cite[Corollary~2.2]{BDC13}. For $s>1/2$, let $E_m$ be the event that there is an occupied circuit surrounding the origin in $\Lambda_{3m}\setminus\Lambda_m$, where $\Lambda_m$ is the graph ball of radius $m$; by~\cite[Theorem~2.1]{BDC13} and monotonicity $\Pb_s(E_m)\ge\Pb_{1/2}(E_m)\ge c>0$. The events $E_{3^k}$, $k\ge1$, depend on disjoint sets of sites, so infinitely many of them occur almost surely. Each such circuit avoids $0$ and surrounds $\Lambda_1$; an infinite occupied path from $x$ in $\Z^2\setminus\{0\}$ meets it, and so does one from $y$, hence $x$ and $y$ are joined in $\Z^2\setminus\{0\}$.
+
+Fix $\omega$ outside the exceptional null set and choose $m$ so large that every pair of neighbours of $0$ joined by an occupied path in $\Z^2\setminus\{0\}$ is joined by one inside $S_m\setminus\{0\}$, and that every neighbour $x$ whose cluster $D_x$ in $\Z^2\setminus\{0\}$ is finite has $D_x$ and its boundary (the sites of $\Z^2\setminus\{0\}$ adjacent to $D_x$ and not in it, all of them vacant) inside $S_m$. Identify $\T_n$ with $\{-\lfloor n/2\rfloor,\dots,n-1-\lfloor n/2\rfloor\}^2$ and use $\omega$ there. If $n\ge2m+4$, then $S_{m+1}$ is contained in this set and two of its sites are adjacent in $\T_n$ if and only if they are adjacent in $\T$: if $x-y\equiv e$ mod $n$ for a neighbour vector $e$, then $x-y-e\in n\Z^2$ has entries of absolute value at most $2m+3<n$, so $x-y=e$. Consequently a pair joined inside $S_m\setminus\{0\}$ is joined in $\T_n\setminus\{0\}$; and if $x,y$ are not joined in $\Z^2\setminus\{0\}$, then by the previous paragraph one of them, say $x$, has a finite cluster $D_x$, every neighbour of $D_x$ in $\T_n\setminus\{0\}$ lies in $D_x$ or in its vacant boundary, so the cluster of $x$ in $\T_n\setminus\{0\}$ is $D_x$, which does not contain $y$. Thus $N_n(0)=N(0)$ for all $n\ge2m+4$, and dominated convergence ($N_n(0)\le6$) gives the claim.
+
+Steps 1--3 and bounded convergence in $s$ give (i).
+
+\emph{Step 4: proof of (ii).} For $m\ge2$ let $N^{(m)}(0)$ be defined like $N(0)$ with $\Z^2\setminus\{0\}$ replaced by $S_m\setminus\{0\}$, and let $H_m$ be the event that some neighbour of $0$ is joined to $\partial S_m$ by an occupied path in $S_m\setminus\{0\}$. Off $H_m$ the clusters in $\Z^2\setminus\{0\}$ of the neighbours of $0$ lie in $S_m\setminus\partial S_m$, so $N(0)=N^{(m)}(0)$; hence $|\E_sN(0)-\E_sN^{(m)}(0)|\le6\Pb_s(H_m)$. Both $\E_sN^{(m)}(0)$ and $\Pb_s(H_m)$ are polynomials in $s$. The events $H_m$ decrease, and their intersection is contained in the event that a neighbour of $0$ lies in an infinite occupied cluster, which has $\Pb_{1/2}$-probability $0$. Given $\varepsilon>0$ choose $m$ with $\Pb_{1/2}(H_m)<\varepsilon$; for $s$ close to $1/2$ we have $\Pb_s(H_m)<2\varepsilon$ and $|\E_sN^{(m)}(0)-\E_{1/2}N^{(m)}(0)|<\varepsilon$, so $|\E_sN(0)-\E_{1/2}N(0)|<19\varepsilon$.
+
+\emph{Step 5: proof of (iii).} By (i) and (ii), $h^{-1}(\kappa(1/2+h)-\kappa(1/2))=h^{-1}\int_{1/2}^{1/2+h}g\to g(1/2)$ as $h\to0$, so $\kappa'(1/2)=g(1/2)$. Dividing~\eqref{eq:SEt} by $2t$ and letting $t\downarrow0$ gives $\kappa'(1/2)=-1/4$, hence $\E_{1/2}N(0)=1-\kappa'(1/2)=5/4$. For $p\ne1/2$, $\kappa$ is differentiable at $p$~\cite[Theorem~9.3]{Kes82}, and by (i) $\kappa'(p)=\lim_{h\to0}h^{-1}\int_p^{p+h}g$, so $|\kappa'(p)-g(1/2)|\le\sup\{|g(s)-g(1/2)|:|s-1/2|\le2|p-1/2|\}$, which tends to $0$ by (ii).
+\end{proof}
+
+\begin{corollary}\label{cor:C2}
+$\kappa$ is twice continuously differentiable on $[0,1]$.
+\end{corollary}
+
+\begin{proof}
+We follow~\cite[Remark~(iii) after Theorem~9.4]{Kes82}. For $p\le p_H$ the argument there uses, besides general facts about periodic graphs, only a bound $\Pb_{p_H}(|C(0)|\ge n)\le K_0n^{-\varrho}$ with some $\varrho>0$; we check this bound for $\T$ and then write the argument out.
+
+\emph{Step 1: a tail bound.} Let $\Lambda_m$ be the set of sites at graph distance at most $m$ from $0$, so $|\Lambda_m|=3m^2+3m+1$, and let $\partial\Lambda_m=\Lambda_m\setminus\Lambda_{m-1}$. Let $n\ge7$ and $m=\lfloor\sqrt{n/7}\rfloor\ge1$. If $|C(0)|\ge n$, then $C(0)\not\subset\Lambda_{m-1}$, because $|\Lambda_{m-1}|=3m^2-3m+1<7m^2\le n$; since the graph distance to $0$ changes by at most one along an edge, $C(0)$ then contains a site of $\partial\Lambda_m$, that is, $0$ is joined to $\partial\Lambda_m$ by an occupied path. By~\cite[Corollary~2.4]{BDC13} there is $\beta>0$ with $\Pb_{1/2}(0\leftrightarrow\partial\Lambda_m)\le m^{-\beta}$, and $m\ge\frac12\sqrt{n/7}$. For $1\le n\le6$ the bound below is trivial, since $(2\sqrt7)^\beta n^{-\beta/2}=(28/n)^{\beta/2}\ge1$. Since $\{|C(0)|\ge n\}$ is increasing, we obtain for all $s\le1/2$ and $n\ge1$
+\begin{equation}\label{eq:tail}
+ \Pb_s(|C(0)|\ge n)\le\Pb_{1/2}(|C(0)|\ge n)\le K_0n^{-\varrho},\qquad \varrho=\beta/2,\ K_0=(2\sqrt7)^\beta .
+\end{equation}
+Put $\gamma=\min(\varrho,1)/4$, so $0<3\gamma<\min(\varrho,1)$. For $s\le1/2$, summation by parts, the bound $n^{3\gamma}-(n-1)^{3\gamma}\le3\gamma(n-1)^{3\gamma-1}$ for $n\ge2$ and~\eqref{eq:tail} give
+\begin{align*}
+ \E_s\big(|C(0)|^{3\gamma};\ |C(0)|<\infty\big)&=\sum_{n\ge1}\big(n^{3\gamma}-(n-1)^{3\gamma}\big)\Pb_s(n\le|C(0)|<\infty)\\
+ &\le1+K_0\sum_{n\ge2}3\gamma(n-1)^{3\gamma-1}n^{-\varrho}=:K_1<\infty .
+\end{align*}
+
+\emph{Step 2: uniform convergence of the derivatives.} For $n,j\ge1$ let $a(n,j)$ be the number of connected sets $A$ of sites of $\T$ with $0\in A$, $|A|=n$, and exactly $j$ sites outside $A$ adjacent to $A$. The event $\{C(0)=A\}$ has probability $p^nq^j$, $q=1-p$, and $1\le j\le6n$~\cite[(5.24), (5.25)]{Kes82}, so $\Pb_p(|C(0)|=n)=\sum_{j=1}^{6n}a(n,j)p^nq^j$ and, for $p\le1/2$,
+\[
+ \kappa(p)=\sum_{n\ge1}\sum_{j=1}^{6n}\frac1na(n,j)f_{n,j}(p),\qquad f_{n,j}(p)=p^n(1-p)^j
+\]
+(compare~\cite[(9.32)]{Kes82}). Let $\kappa_N$ be the polynomial obtained by keeping the terms with $n<N$. We show that for $r=0,1,2$
+\begin{equation}\label{eq:unif}
+ \sup_{1/4\le p\le1/2}\ \sum_{n\ge N}\sum_{j=1}^{6n}\frac1na(n,j)\,|f_{n,j}^{(r)}(p)|\longrightarrow0\qquad(N\to\infty).
+\end{equation}
+Write $D=n/p-j/q$; then $f_{n,j}'=Df_{n,j}$ and $f_{n,j}''=(D^2-n/p^2-j/q^2)f_{n,j}$. For $p\in[1/4,1/2]$ and $j\le6n$ we have $|D|\le16n$ and $n/p^2+j/q^2\le40n$. Hence the contributions of $f_{n,j}$, of $Df_{n,j}$ and of $(n/p^2+j/q^2)f_{n,j}$ to~\eqref{eq:unif} are at most $40\sum_{n\ge N}\Pb_p(|C(0)|=n)\le40K_0N^{-\varrho}$ by~\eqref{eq:tail}. For the term $D^2f_{n,j}$ we split the sum over $j$. The $j$ with $|D|\le n^{1/2+\gamma}$ have $n^{-1}D^2\le n^{2\gamma}$, so they contribute at most
+\[
+ \sum_{n\ge N}n^{2\gamma}\Pb_p(|C(0)|=n)\le N^{-\gamma}\,\E_p\big(|C(0)|^{3\gamma};\ |C(0)|<\infty\big)\le K_1N^{-\gamma}.
+\]
+The $j$ with $|D|>n^{1/2+\gamma}$ are those with $|pj-qn|>xnpq$, where $x=n^{\gamma-1/2}$, because $|pj-qn|=pq|D|$. By~\cite[Lemma~5.1, (5.23)]{Kes82}, proved there for the periodic graphs of~\cite[Chapter~5]{Kes82}, which include $\T$, with $z$ the maximal degree (here $z=6$) and a universal $\varepsilon_K>0$, for $x\le\varepsilon_K$ we have $\sum_{j:\,|pj-qn|\ge xnpq}a(n,j)p^nq^j\le6n\exp(-x^2p^2qn/3)\le6n\exp(-n^{2\gamma}/96)$, using $p^2q\ge1/32$. Since also $n^{-1}D^2\le256n$, these $j$ contribute at most $\sum_{n\ge N}1536\,n^2\exp(-n^{2\gamma}/96)$ once $N^{\gamma-1/2}\le\varepsilon_K$, and this tends to $0$. This proves~\eqref{eq:unif}.
+
+By~\eqref{eq:unif}, $\kappa_N$, $\kappa_N'$ and $\kappa_N''$ converge uniformly on $[1/4,1/2]$, so the restriction of $\kappa$ to $[1/4,1/2]$ is twice continuously differentiable, with one-sided derivatives at the endpoints. In particular $\kappa''(1/2-u)$, $0<u\le1/4$, converges as $u\downarrow0$ to the one-sided second derivative of $\kappa|_{[1/4,1/2]}$ at $1/2$; call it $\ell_0$.
+
+\emph{Step 3: the point $1/2$.} $\kappa$ is analytic on $[0,1]\setminus\{1/2\}$~\cite[Theorem~9.3]{Kes82}. Differentiating~\eqref{eq:SEt} twice gives $\kappa''(1/2+u)=\kappa''(1/2-u)+12u$ for $0<u<1/2$, so $\kappa''(1/2+u)\to\ell_0$ as $u\downarrow0$ as well. By Lemma~\ref{lem:C1}(iii), $\kappa'$ exists at $1/2$ and is continuous there; for $0<|u|\le1/4$ the mean value theorem applied to $\kappa'$ on the interval between $1/2$ and $1/2+u$ gives $u^{-1}(\kappa'(1/2+u)-\kappa'(1/2))=\kappa''(1/2+\vartheta u)$ for some $\vartheta\in(0,1)$, which tends to $\ell_0$ as $u\to0$. Thus $\kappa''(1/2)$ exists and equals $\ell_0$, and $\kappa''$ is continuous at $1/2$. Hence $\kappa\in C^2[0,1]$.
+\end{proof}
+
+\begin{remark}\label{rem:num-N}
+Since $N_n(0)$ does not depend on the state of $0$, $\E_sN_n(0)$ is estimated by the mean of $N_n(v)$ over the vacant sites $v$ of a sample of $\T_n$, which one union--find pass computes. On the $1024\times1024$ torus at $s=1/2$ ($100$ samples) we obtain $\E_{1/2}N_n(0)=1.250013\pm0.000307$, in agreement with Lemma~\ref{lem:C1}(iii). At $s=0.47$ and $s=0.53$ we obtain $1-\E_sN_n(0)=-0.32917\pm0.00026$ and $-0.16534\pm0.00023$; their sum, $-0.49451$, is to be compared with $\kappa'(1/2-t)+\kappa'(1/2+t)=-1/2+6t^2=-0.4946$ at $t=0.03$, from~\eqref{eq:SEt}. Program \texttt{code/mc\_torus.py}; outputs as in Remarks~\ref{rem:num-kappa} and~\ref{rem:num-SE}.
+\end{remark}
+
+\section{The second-order remainder}\label{sec:remainder}
+
+By Lemma~\ref{lem:C1}, for every constant $c$ the function $R_c(t)=\kappa(1/2+t)-\kappa(1/2)+t/4-ct^2/2$ satisfies $R_c(t)=o(|t|)$. The corrected form of~\cite[Question~1]{BDC13} is the following.
+
+\begin{conjecture}\label{conj:main}
+With $c=\kappa''(1/2)$ (which exists by Corollary~\ref{cor:C2}), $|R_c(t)|=|t|^{8/3+o(1)}$ as $t\to0$.
+\end{conjecture}
+
+\begin{remark}\label{rem:odd}
+By~\eqref{eq:SEt}, $R_c(t)-R_c(-t)=2t^3$ for every $c$. Hence if $R_c(t)=\mathcal A^\pm|t|^{8/3}+o(|t|^{8/3})$ as $t\to0^\pm$, then $\mathcal A^+=\mathcal A^-$; for the triangular lattice this is the elementary reason behind the equality of amplitudes recorded in~\cite{MJZ17} after eq.~(2). The odd part of $R_c$ is of order $t^3$, so~\eqref{eq:SEt} carries no information on the singular part.
+\end{remark}
+
+Consider the hypothesis
+\begin{itemize}
+\item[(Z1)] for every $\eta>0$ there is $t(\eta)>0$ such that $|\kappa'''(p)|\le|p-1/2|^{-1/3-\eta}$ whenever $0<|p-1/2|<t(\eta)$.
+\end{itemize}
+Since $\kappa$ is analytic off $1/2$~\cite[Theorem~9.3]{Kes82}, (Z1) is a growth condition only. It is the first assertion of the theorem of~\cite{Zha20}.
+
+\begin{proposition}\label{prop:conditional}
+Assume (Z1). Then for every $\eta\in(0,1/3]$ and $0<|t|<\min(t(\eta),1/2)$,
+\[
+ \big|\kappa(\tfrac12+t)-\kappa(\tfrac12)+\tfrac t4-\tfrac12\kappa''(\tfrac12)t^2\big|\le\tfrac{27}{28}|t|^{8/3-\eta}.
+\]
+In particular $|R_{\kappa''(1/2)}(t)|\le|t|^{8/3+o(1)}$.
+\end{proposition}
+
+\begin{proof}
+Take $t>0$; the case $t<0$ is symmetric. By Corollary~\ref{cor:C2}, $\kappa''$ is continuous on $[1/2,1/2+t]$, and by (Z1) $\kappa'''$ is integrable on $(1/2,1/2+t]$. Since $\kappa''$ is also differentiable on the open interval (by analyticity), with integrable derivative, it is absolutely continuous on $[1/2,1/2+t]$, and Taylor's formula with integral remainder gives
+\[
+ \kappa(\tfrac12+t)-\kappa(\tfrac12)-\kappa'(\tfrac12)t-\tfrac12\kappa''(\tfrac12)t^2=\int_0^t\frac{(t-s)^2}2\,\kappa'''(\tfrac12+s)\,ds .
+\]
+With $\kappa'(1/2)=-1/4$ and (Z1), the modulus is at most $\int_0^t\frac{(t-s)^2}2s^{-1/3-\eta}\,ds=t^{8/3-\eta}\big/\big((\tfrac23-\eta)(\tfrac53-\eta)(\tfrac83-\eta)\big)\le\frac{27}{28}t^{8/3-\eta}$ for $\eta\le1/3$.
+\end{proof}
+
+\begin{remark}\label{rem:Z1}
+In~\cite{Zha20}, (Z1) is derived in~(6.1) from the case $k=1$ of Proposition~2 and from $L(p)=|t|^{-4/3+o(1)}$~\cite[(2.3)]{Zha20}, and for $p>1/2$ from~\eqref{eq:SE}, which gives $\kappa'''(1/2+t)=12-\kappa'''(1/2-t)$. Section~\ref{sec:zhang} concerns Proposition~2 for all orders $k$ at once and has no bearing on the case $k=1$ alone. That case rests on Lemma~4.1 and Proposition~1 of~\cite{Zha20}, which are outside the scope of this paper, so Proposition~\ref{prop:conditional} remains conditional. The constant $\int_0^1\frac{(1-s)^2}2s^{-1/3}\,ds=27/80$ (the case $\eta=0$) and the bound $27/28$ are checked in \texttt{code/exact\_checks.py}.
+\end{remark}
+
+\section{Clusters of large diameter}\label{sec:large}
+
+Fix $\varepsilon_0\in(0,1/2)$ and let $L(p)$ be the characteristic length of~\cite[Section~3.1]{Nol08}: for $p<1/2$, $L(p)$ is the least $n\ge1$ for which the rhombus $[0,n]\times[0,n]$ is crossed horizontally by an occupied path with probability at most $\varepsilon_0$; for $p>1/2$ the same with vacant paths; and $L(1/2)=\infty$. Different $\varepsilon_0$ give comparable lengths~\cite[Corollary~35]{Nol08}; Zhang~\cite[(2.1)]{Zha20} uses a length of the same type, following~\cite{Kes87}. We use the following facts.
+
+\begin{itemize}
+\item[(F1)] \cite[eq.~(3.4)]{Nol08} For every $k\ge1$ there is $\delta_k>0$, depending only on $\varepsilon_0$, such that for all $p\in(0,1)$ and $1\le n\le L(p)$ the parallelogram $[0,kn]\times[0,n]$ is crossed horizontally by an occupied path with $\Pb_p$-probability at least $\delta_k$, and by a vacant path with probability at least $\delta_k$. By translation invariance and the symmetry $(a,b)\mapsto(b,a)$ of $\T$ the same holds for vertical crossings of translates of $[0,n]\times[0,kn]$.
+\item[(F2)] $L(p)\to\infty$ as $p\to1/2$~\cite[Proposition~4]{Nol08}, and $|p-1/2|\,L(p)^2\pi_4(L(p))\asymp1$~\cite[Proposition~32]{Nol08}, where $\pi_4(n)=n^{-5/4+o(1)}$ is the critical alternating four-arm probability~\cite{SW01},~\cite[Theorem~20]{Nol08}. Hence $L(p)=|p-1/2|^{-4/3+o(1)}$. These relations are due to Kesten~\cite{Kes87}; see also~\cite[Theorem~4.8 and p.~43]{BDC13}.
+\item[(F3)] The van den Berg--Kesten inequality~\cite{BK85}: for increasing events $A_1,\dots,A_k$ depending on finitely many sites, the probability that they occur disjointly is at most $\prod_i\Pb_p(A_i)$.
+\item[(F4)] The Harris inequality~\cite{Har60}: increasing events are positively correlated, and so are decreasing events.
+\end{itemize}
+
+\emph{Circuits.} For $r\ge1$ and $\sigma\in\{\text{occupied},\text{vacant}\}$, let $\Gamma_\sigma(r)$ be the event that the four parallelograms $[-3r,3r]\times[2r,3r]$, $[-3r,3r]\times[-3r,-2r]$ (crossed horizontally), $[2r,3r]\times[-3r,3r]$ and $[-3r,-2r]\times[-3r,3r]$ (crossed vertically) are each crossed in the long direction by a path of colour $\sigma$. Consecutive crossings meet in the corner rhombi (in $[2r,3r]^2$, for instance, the end of the first crossing after its last visit to the column $a=2r$ crosses that rhombus from left to right, the second one crosses it from bottom to top, and the two paths share a site by planarity), so on $\Gamma_\sigma(r)$ there is a circuit of colour $\sigma$ in $\{2r\le\|z\|\le3r\}$ surrounding $S_{2r-1}$. By (F1) and (F4), $\Pb_p(\Gamma_\sigma(r))\ge\delta_6^4$ whenever $r\le L(p)$; this is the construction used in~\cite[proof of Lemma~41]{Nol08}.
+
+For a finite set $D\subset\Z^2$ let $\diam D=\max_{x,y\in D}\|x-y\|$ and let $\mathrm m(D)$ be its least element in the lexicographic order of $\Z^2$; since this order is translation invariant, $\mathrm m(D+z)=\mathrm m(D)+z$. For a translation-invariant property $\mathcal P$ of finite sets put
+\[
+ \kappa_{\mathcal P}(p)=\E_p\big(|C(0)|^{-1};\ 1\le|C(0)|<\infty,\ C(0)\in\mathcal P\big),
+\]
+and write $\kappa_{\ge R}$ for $\mathcal P=\{\diam\ge R\}$ and $\kappa_{[R,6R]}$ for $\mathcal P=\{R\le\diam\le6R\}$.
+
+\begin{lemma}\label{lem:mark}
+For every finite $\Lambda\subset\Z^2$, the expected number of finite occupied clusters $D\in\mathcal P$ with $\mathrm m(D)\in\Lambda$ equals $|\Lambda|\,\kappa_{\mathcal P}(p)$.
+\end{lemma}
+
+\begin{proof}
+Let $f(x,y)=|C(x)|^{-1}$ if $x$ is occupied, $C(x)$ is finite, $C(x)\in\mathcal P$ and $y=\mathrm m(C(x))$, and $f(x,y)=0$ otherwise. Then $\E_pf(x+z,y+z)=\E_pf(x,y)$; the sum $\sum_yf(0,y)$ equals $|C(0)|^{-1}$ on the event that $0$ is occupied, $C(0)$ is finite and $C(0)\in\mathcal P$, and vanishes otherwise; and $\sum_xf(x,0)$ is the indicator that $0=\mathrm m(D)$ for a finite occupied cluster $D\in\mathcal P$, because the $|D|$ sites of $D$ each contribute $|D|^{-1}$. By Tonelli's theorem and translation invariance, $\sum_y\E_pf(0,y)=\sum_y\E_pf(-y,0)=\sum_x\E_pf(x,0)$, so $\Pb_p(0=\mathrm m(D)$ for such a $D)=\kappa_{\mathcal P}(p)$. Summing over translates gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+Let $c=\delta_1\delta_6^4/49$ and $C'=256/\delta_6^4$. For all $p\in(0,1)$ and all integers $R$ with $1\le R\le L(p)$,
+\[
+ \kappa_{\ge R}(p)\ge\kappa_{[R,6R]}(p)\ge cR^{-2},
+\]
+and $\kappa_{\ge R}(p)\le C'R^{-2}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Lower bound.} Let $E_1$ be the event that $[0,R]\times[0,R]$ is crossed horizontally by an occupied path, and $E_2=\Gamma_{\mathrm{vacant}}(R)$. By (F1) and the circuit construction, $\Pb_p(E_1)\ge\delta_1$ and $\Pb_p(E_2)\ge\delta_6^4$, since $R\le L(p)$. The event $E_1$ depends on sites of $S_R$ and $E_2$ on sites with $\|z\|\ge2R$, so they are independent. On $E_1\cap E_2$ let $D$ be the occupied cluster containing the crossing. It contains sites with $a=0$ and with $a=R$, so $\diam D\ge R$. It cannot meet the vacant circuit, which surrounds $S_R$, so $D$ lies inside the circuit and hence in $S_{3R}$ (the circuit lies in the convex rhombus spanned by $S_{3R}$). Thus $D$ is finite, $\diam D\le6R$ and $\mathrm m(D)\in S_{3R}$. By Lemma~\ref{lem:mark},
+\[
+ (6R+1)^2\,\kappa_{[R,6R]}(p)\ge\Pb_p(E_1\cap E_2)\ge\delta_1\delta_6^4 ,
+\]
+and $(6R+1)^2\le49R^2$.
+
+\emph{Upper bound.} For $R<16$ the bound is trivial, since $\kappa_{\ge R}(p)\le\kappa(p)\le1<256/(15^2\delta_6^4)\le C'R^{-2}$, as $\delta_6\le1$. Let $R\ge16$, $r=\lfloor R/16\rfloor\ge1$ and $s=\lfloor R/4\rfloor\ge4r$. Let $D$ be a finite occupied cluster with $\diam D\ge R$ and $\mathrm m(D)\in S_r$. If $D\subset S_s$ then $\diam D\le2s\le R/2$, which is impossible; so $D$ contains an occupied path inside $S_s$ from a site of $S_r$ to $\partial S_s$. Let $A$ be the increasing event that such a path exists; it depends only on the sites of $S_s$. Distinct clusters are disjoint, so if $K$ clusters as above have their marks in $S_r$, then $A$ occurs $K$ times disjointly, and by (F3) $\Pb_p(K\ge k)\le\Pb_p(A)^k$. On $\Gamma_{\mathrm{vacant}}(r)$ there is a vacant circuit in $\{2r\le\|z\|\le3r\}$ surrounding $S_r$, and $\partial S_s$ lies outside it because $s>3r$; so $A$ fails, and $\Pb_p(A)\le1-\delta_6^4$ because $r\le L(p)$. Hence $\E_pK\le\sum_{k\ge1}(1-\delta_6^4)^k\le\delta_6^{-4}$, and Lemma~\ref{lem:mark} gives $(2r+1)^2\kappa_{\ge R}(p)\le\delta_6^{-4}$. Finally $2r+1\ge R/8-1\ge R/16$.
+\end{proof}
+
+The argument counts finite clusters only; for $p>1/2$ the infinite cluster plays no role.
+
+\begin{corollary}\label{cor:large}
+For every fixed $\lambda\in(0,1]$, $\kappa_{\ge\lfloor\lambda L(p)\rfloor}(p)=|p-1/2|^{8/3+o(1)}$ as $p\to1/2$.
+\end{corollary}
+
+\begin{proof}
+By (F2), $R=\lfloor\lambda L(p)\rfloor\ge1$ for $p$ close to $1/2$, and $R\le L(p)$. Lemma~\ref{lem:large} gives $\kappa_{\ge R}(p)\asymp R^{-2}\asymp\lambda^{-2}L(p)^{-2}$, and $L(p)^{-2}=|p-1/2|^{8/3+o(1)}$ by (F2).
+\end{proof}
+
+\begin{remark}\label{rem:notcontrol}
+Corollary~\ref{cor:large} identifies a part of $\kappa$ with exactly the exponent predicted for the singular part in~\eqref{eq:MJZ}, in agreement with the heuristic that this part is of order $\xi^{-2}$~\cite{MJZ17}. It does not prove Conjecture~\ref{conj:main}. The quantity in the conjecture is a second-order Taylor remainder of all of $\kappa$, and the clusters of diameter below $\lambda L(p)$, whose density is not small, also change with $p$; their contribution to the remainder is not controlled by Lemma~\ref{lem:large} and could cancel the contribution of the large clusters.
+\end{remark}
+
+\begin{remark}\label{rem:num-large}
+At $p=1/2$ (where $L=\infty$) Lemma~\ref{lem:large} says $R^2\kappa_{\ge R}(1/2)\asymp1$. In free $2048\times2048$ boxes ($24$ samples), counting the clusters with marks in the central $1024\times1024$ box (the program marks a cluster at its least site in row-major order, that is, least $b$ and then least $a$; this choice is translation equivariant, which is all that the proof of Lemma~\ref{lem:mark} uses; the clusters are those of the box, so a cluster meeting the boundary of the box is truncated and may be split), we obtain $R^2\kappa_{\ge R}(1/2)=0.0471$, $0.0725$, $0.0936$, $0.110$, $0.118$, $0.123$ for $R=4,8,16,32,64,128$, with standard errors $0.0002$, $0.0004$, $0.0008$, $0.002$, $0.005$, $0.009$. This is an illustration, not part of the proof. Program \texttt{code/mc\_large\_clusters.py}, output \texttt{data/mc\_large\_clusters\_N2048.json}.
+\end{remark}
+
+\section{Zhang's Proposition~2 and the subcritical lower bound}\label{sec:zhang}
+
+The theorem of~\cite{Zha20} (arXiv:math/0301160v6, 1 March 2020) states that $|\kappa'''(p)|\le|p-p_c|^{-1/3+o(1)}$ for $p\ne p_c$, and that there is a sequence $\epsilon_n\downarrow0$ with $|\kappa'''(p_c\pm\epsilon_n)|\ge\epsilon_n^{-1/3+o(1)}$; the lower bound is proved for $p<1/2$ in~\cite[(6.12), (6.22)]{Zha20} and transferred to $p>1/2$ by~\eqref{eq:SE}. Proposition~2 of~\cite{Zha20} reads: \emph{``If $p<0.5$, then for any integers $n$ and $n>k\ge1$, there exists $C$ independent of $k$, $n$ and $p$ such that $|d^kG_p(n/2,n)/dp^k|\le C^kL^{-2}(p)(0.5-p)^{-k-2}$ and $|d^{k+2}\kappa(p)/dp^{k+2}|\le C^kL^{-2}(p)(0.5-p)^{-k-2}$.''} Here $L(p)\ge1$ is the length of~\cite[(2.1)]{Zha20}; below only $L(p)\ge1$ is used, and a bound of this form with some $C>0$ also holds with $\max(C,1)$. Remark~4 of~\cite{Zha20} contrasts this with the bound $C(k)L^{-2}(p)(0.5-p)^{-k-2}$ with an order-dependent constant, which it calls ``not good enough to show the Theorem''.
+
+\begin{theorem}\label{thm:zhang}
+Let $C\ge1$ and suppose that for all integers $k\ge1$ and all $p\in(0,1/2)$,
+\begin{equation}\label{eq:prop2}
+ |\kappa^{(k+2)}(p)|\le C^kL(p)^{-2}(\tfrac12-p)^{-k-2}.
+\end{equation}
+Then $|\kappa'''(p)|\le Ce^C(1/2-p_0)^{-3}$ for all $0<p_0\le p<1/2$. Consequently $|\kappa'''(p)|\le64Ce^C+12$ for $0<|p-1/2|\le1/4$, and on $[p_0,1/2)$ the function $\kappa$ coincides with an entire function. Moreover, $\kappa$ coincides on $[0,1/2]$ with a polynomial with integer coefficients.
+\end{theorem}
+
+\begin{proof}
+$\kappa$ is infinitely differentiable on $(0,1/2)$~\cite[Theorem~9.3]{Kes82}. Let $\delta=1/2-p_0$, $p\in[p_0,1/2)$ and $N\ge1$. Taylor's theorem for $\kappa'''$ at $p_0$ with the Lagrange remainder gives $\xi\in[p_0,p]$ with
+\[
+ \kappa'''(p)=\sum_{j=0}^{N-1}\frac{\kappa^{(3+j)}(p_0)}{j!}(p-p_0)^j+\frac{\kappa^{(3+N)}(\xi)}{N!}(p-p_0)^N .
+\]
+By~\eqref{eq:prop2} with $k=1+j$ and $L\ge1$, $|\kappa^{(3+j)}(p_0)|\le C^{1+j}\delta^{-3-j}$, and $0\le p-p_0<\delta$, so the sum is at most $\delta^{-3}\sum_{j\ge0}C^{1+j}/j!=Ce^C\delta^{-3}$. Since $1/2-\xi\ge1/2-p$, the remainder is at most $C(1/2-p)^{-3}\big(C\delta/(1/2-p)\big)^N/N!$, which tends to $0$ as $N\to\infty$ for fixed $p$. This proves the first bound; with $p_0=1/4$ it gives $|\kappa'''|\le64Ce^C$ on $[1/4,1/2)$, and differentiating~\eqref{eq:SE} three times gives $\kappa'''(p)=12-\kappa'''(1-p)$, which covers $(1/2,3/4]$. The same estimate applied to $\kappa$ instead of $\kappa'''$ shows that $\kappa$ equals its Taylor series at $p_0$ on $[p_0,1/2)$, and the coefficients satisfy $|\kappa^{(j)}(p_0)|/j!\le C^{j-2}\delta^{-j}/j!$ for $j\ge3$, so the series has infinite radius of convergence.
+
+Finally, write $F_{p_0}$ for this entire function. For $p_0<p_0'$ the functions $F_{p_0}$ and $F_{p_0'}$ agree on $[p_0',1/2)$, hence everywhere, so there is one entire function $F$ with $\kappa=F$ on $(0,1/2)$. Let $a(n,j)$ be as in the proof of Corollary~\ref{cor:C2}. A connected set with $n$ sites has exactly $n$ distinct translates containing $0$, all with the same number of adjacent sites, so $c(n,j)=a(n,j)/n$ is a nonnegative integer, and $\kappa(p)=\sum_{n\ge1}\sum_{j=1}^{6n}c(n,j)p^n(1-p)^j$ for $p\in[0,1/2]$. By~\cite[(5.22)]{Kes82} with $z=6$, $\sum_ja(n,j)\le(7^7/6^6)^n$. Choose $r_0\in(0,1/2)$ with $7^76^{-6}r_0(1+r_0)^6<1$. For complex $p$ with $|p|\le r_0$, expanding each $(1-p)^j$ by the binomial theorem gives a family of monomials whose absolute values sum to at most $\sum_nc(n,j)|p|^n(1+|p|)^j\le\sum_n\big(7^76^{-6}r_0(1+r_0)^6\big)^n<\infty$. Collecting powers of $p$ (each power receives finitely many contributions) therefore gives a power series $\sum_kc_kp^k$ with integer coefficients $c_k$, convergent for $|p|<r_0$ and equal to $\kappa(p)$ for $0\le p<r_0$. This series and $F$ are analytic in the disc $\{|p|<r_0\}$ and agree on $(0,r_0)$, so $c_k=F^{(k)}(0)/k!$ for every $k$. Since $F$ is entire, $\sum_kc_k2^k$ converges, so $|c_k|2^k\to0$; as the $c_k$ are integers, $c_k=0$ for all large $k$. Thus $F$ is a polynomial with integer coefficients, and $\kappa=F$ on $[0,1/2]$ by the continuity of $\kappa$ (Proposition~\ref{prop:isolated}).
+\end{proof}
+
+\begin{corollary}\label{cor:zhang}
+Proposition~2 of~\cite{Zha20}, read with one constant $C$ for all $k\ge1$, and the lower bound in the theorem of~\cite{Zha20} cannot both hold. Since the proof of the lower bound in~\cite{Zha20} uses Proposition~2 in this form, that proof is not valid as written.
+\end{corollary}
+
+\begin{proof}
+The lower bound gives points $p_n\to1/2$, $p_n\ne1/2$, with $|\kappa'''(p_n)|\ge\epsilon_n^{-1/3+o(1)}\to\infty$; by Theorem~\ref{thm:zhang}, Proposition~2 in that form makes $\kappa'''$ bounded on $0<|p-1/2|\le1/4$. The proof of the lower bound invokes Proposition~2 with the constant $C$ fixed before the orders are chosen: in~(5.8) for all $i\ge i_0$, where $i_0$ is chosen through $(i!)^{1/4}\ge C^i$; in~(5.12)--(5.13), where the remainder $(eCM/K)^K$ is made small by taking the order $K$ large compared with $M$; and in~(6.17)--(6.19), where $\epsilon$ is chosen in terms of $C^i$ and~(6.19) is Proposition~2 at order $i+1$. If Proposition~2 holds in this form, the conclusion of the argument is false; if it does not, the argument uses a false statement.
+\end{proof}
+
+\begin{remark}\label{rem:quantifiers}
+Remark~4 of~\cite{Zha20} also says that ``in the proof of Proposition~2, $k$ is finite independent of $p$ and $n$, but large''. One might read Proposition~2 as asserting~\eqref{eq:prop2} only for $1\le k\le K_0$, with a fixed large $K_0$ and a constant $C=C(K_0)$. Theorem~\ref{thm:zhang} then does not apply, since its proof lets the order $N$ tend to infinity. Under this reading, however, Proposition~2 is equivalent to the order-dependent bound of Remark~4: given constants $C(k)$ for $k\le K_0$, the choice $C=\max_{k\le K_0}\max(1,C(k))^{1/k}$ gives $C(k)\le C^k$ for all $k\le K_0$. Remark~4 states that this bound is not enough for the theorem, and the proof agrees: in~(5.12)--(5.13) the order $K$ must exceed $eCM$, where $M$ and $i_0$ are chosen after $C$ (through~(5.7)--(5.8)), so with $C=C(K_0)$ one needs $K_0>eC(K_0)M$, and nothing in~\cite{Zha20} controls the growth of $C(K_0)$ in $K_0$. So under the first reading the paper is inconsistent (Corollary~\ref{cor:zhang}), and under the second the step~(5.12)--(5.13) is unjustified; in neither case does~\cite{Zha20} establish the lower bound. The upper bound of the theorem, (Z1), uses only the case $k=1$ in~(6.1) and is not affected by either argument; it remains the hypothesis of Proposition~\ref{prop:conditional} (Remark~\ref{rem:Z1}).
+\end{remark}
+
+\begin{remark}\label{rem:true}
+Theorem~\ref{thm:zhang} does not decide whether $\kappa'''$ is bounded near $1/2$. If the prediction~\eqref{eq:MJZ} holds with $\mathcal A^\pm\ne0$ in a form that can be differentiated three times, then $\kappa'''$ is unbounded near $1/2$, and Theorem~\ref{thm:zhang} shows that Proposition~2 fails for the uniform constant; indeed under~\eqref{eq:prop2} the branch of $\kappa$ on $(0,1/2)$ would continue analytically across $1/2$, which a singular term $|t|^{8/3}$ excludes. The bound $\sum_{j\ge0}C^{1+j}/j!=Ce^C$ and the decay of the $j$-th roots of the coefficient bounds $C^{j-2}\delta^{-j}/j!$ (for instance like $eC/(\delta j)$ for $(C,\delta)=(10,10^{-3})$ and $(10^3,10^{-6})$) are checked numerically in \texttt{code/exact\_checks.py}.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{The lower bound in Conjecture~\ref{conj:main}.} Prove $|\kappa(1/2+t)-\kappa(1/2)+t/4-\kappa''(1/2)t^2/2|\ge|t|^{8/3+o(1)}$, at least along a sequence $t\to0$. The method of Section~\ref{sec:large} bounds a one-signed quantity, the density of the large clusters, while the conjecture concerns a signed second-order remainder of $\kappa$ to which clusters of all sizes contribute (Remark~\ref{rem:notcontrol}). One would need an inequality comparing the remainder with $\kappa_{\ge\lambda L(p)}(p)$, for instance a representation of $\kappa''(p)-\kappa''(1/2)$ by events at scale $L(p)$ in the spirit of Lemma~\ref{lem:C1}(i). The question is open; it is~\cite[Question~1]{BDC13} with the exponent corrected.
+\item \emph{An unconditional upper bound.} Prove (Z1), or directly $|R_{\kappa''(1/2)}(t)|\le|t|^{8/3+o(1)}$. Proposition~\ref{prop:conditional} is conditional because (Z1) rests on the case $k=1$ of~\cite[Proposition~2]{Zha20}, which has not appeared in a refereed publication. Kesten's method for the existence of $\kappa''$~\cite[Theorem~9.4 and Remark~(iii) after it]{Kes82}, which gives Corollary~\ref{cor:C2}, yields only a weak unquantified rate: with the bounds in the proof of Corollary~\ref{cor:C2} and $|\kappa_N'''|\le6240N^2$ on $[1/4,1/2]$, it gives $|\kappa''(p)-\kappa''(1/2)|\le C|p-1/2|^{\gamma/(2+\gamma)}$ and hence $|R_{\kappa''(1/2)}(t)|\le C|t|^{2+\gamma/(2+\gamma)}$, where $\gamma>0$ comes from the unquantified exponent $\beta$ of~\cite[Corollary~2.4]{BDC13}; this is far from $8/3$. Kesten notes that, since only $\gamma_5>0$ is known, the argument does not reach a third derivative.
+\item \emph{Is $\kappa$ singular at $p_c$?} Prove that $\kappa$ is not analytic at $1/2$, or, more strongly, that $\kappa'''$ is unbounded near $1/2$. This is the assumption of Sykes and Essam~\cite{SE64}; Kesten wrote that he was unable to show that any derivative of $\kappa$ fails to exist at $p_H$~\cite[pp.~239 and~254]{Kes82}. The lower bound claimed in~\cite{Zha20} is not established: by Corollary~\ref{cor:zhang}, its proof rests on the uniform form of Proposition~2, which by Theorem~\ref{thm:zhang} would make $\kappa'''$ bounded. Lemma~\ref{lem:large} gives no help here either, for the reason in Problem~1.
+\item \emph{Growth of high derivatives.} Let $D_k=\sup_{0<p<1/2}L(p)^2(1/2-p)^{k+2}|\kappa^{(k+2)}(p)|$. Is $D_k<\infty$ for every $k$ (the claim of~\cite[Remark~4]{Zha20}, attributed there to the method of Morrow and Zhang), and is $\sup_kD_k^{1/k}=\infty$? By Theorem~\ref{thm:zhang}, $\sup_kD_k^{1/k}<\infty$ would make $\kappa'''$ bounded near $1/2$ and the subcritical branch of $\kappa$ entire (indeed a polynomial), so a proof that $\kappa'''$ is unbounded near $1/2$ (the stronger form of Problem~3) implies $\sup_kD_k^{1/k}=\infty$ (non-analyticity at $1/2$ alone does not, since under $\sup_kD_k^{1/k}<\infty$ the branches of $\kappa$ on $(0,1/2)$ and on $(1/2,1)$ are both entire but need not coincide); the prediction~\eqref{eq:MJZ} suggests $D_k=k!^{1+o(1)}$, although the factor $|t|^{o(1)}$ in $L(p)^2|t|^{8/3}$ could make $D_k$ infinite unless $L(p)$ and $|t|$ are related more precisely. Theorem~\ref{thm:zhang} only shows that the uniform bound has consequences contradicting the claimed lower bound; it does not bound $D_k$ from below. The question is open.
+\item \emph{Other lattices.} For bond percolation on $\Z^2$, prove that the density of finite clusters of diameter at least $L(p)$ is $|p-1/2|^{8/3+o(1)}$. The proof of Lemma~\ref{lem:large} uses only crossing estimates below $L(p)$, the van den Berg--Kesten inequality and planarity, which are available for bond percolation on $\Z^2$~\cite{Kes87},~\cite[Proposition~A.1]{DMT21}; with dual circuits in place of vacant ones, the same proof gives $\kappa_{\ge R}\asymp R^{-2}$ for $R\le L(p)$ there; the missing ingredient is (F2), since $L(p)=|p-1/2|^{-4/3+o(1)}$ uses the four-arm exponent $5/4$ of~\cite{SW01}, known only for the triangular lattice. The question is thus equivalent to $\nu=4/3$ for bond percolation on $\Z^2$, which is open; it is related to the universality questions of~\cite[Section~5, Questions~4 and~5]{BDC13}, since a proof of conformal invariance for bond percolation on $\Z^2$, in the form of convergence of its interfaces to SLE$(6)$ as discussed before~\cite[Question~4]{BDC13}, would give the arm exponents there by the route of~\cite{SW01}, and hence $\nu=4/3$ by Kesten's scaling relations~\cite{Kes87}.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The source of the paper, the programs and their outputs are in the repository \url{https://github.com/yspennstate/triangular-percolation-cluster-density-criticality}. The programs of the remarks in Sections~\ref{sec:first}--\ref{sec:zhang}, which perform the exact checks, the enumeration of lattice animals and the Monte Carlo estimates, are in the directory \texttt{code/} distributed with this paper, and their outputs are in the directory \texttt{data/}. They use only the Python standard library.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Proposition~\ref{prop:isolated}, Lemmas~\ref{lem:mark} and~\ref{lem:large}, Corollary~\ref{cor:large}, Theorem~\ref{thm:zhang} and Corollary~\ref{cor:zhang} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently; Proposition~\ref{prop:conditional}, the reading of the quantifiers in Remark~\ref{rem:quantifiers}, Corollary~\ref{cor:C2} (from Kesten's remark) and the polynomial conclusion of Theorem~\ref{thm:zhang} were pointed out by them. An agent running Anthropic's Claude wrote the text, the proofs of Lemma~\ref{lem:C1}, Corollary~\ref{cor:C2} and the polynomial conclusion of Theorem~\ref{thm:zhang}, and the programs in \texttt{code/}. No proof assistant was used. The question is due to Beffara and Duminil-Copin~\cite{BDC13}; the value $\kappa'(p_c)=-1/4$ and the scaling form~\eqref{eq:MJZ} to Mertens, Jensen and Ziff~\cite{MJZ17}; the matching relation to Sykes and Essam~\cite{SE64} and Kesten~\cite{Kes82}; the derivative formula behind Lemma~\ref{lem:C1} to Grimmett~\cite{Gri81} and to Aizenman, Kesten and Newman~\cite{AKN87}; the near-critical estimates to Kesten~\cite{Kes87} and Nolin~\cite{Nol08}; the arm exponents to Smirnov and Werner~\cite{SW01}; and the estimates examined in Section~\ref{sec:zhang} to Zhang~\cite{Zha20}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AKN87}
+M.~Aizenman, H.~Kesten and C.~M.~Newman,
+\emph{Uniqueness of the infinite cluster and continuity of connectivity functions for short and long range percolation},
+Comm.\ Math.\ Phys.\ \textbf{111} (1987), 505--531. \url{https://doi.org/10.1007/BF01219071}
+
+\bibitem{Aiz97}
+M.~Aizenman,
+\emph{On the number of incipient spanning clusters},
+Nuclear Phys.\ B \textbf{485} (1997), 551--582. \url{https://doi.org/10.1016/S0550-3213(96)00626-8}; arXiv:cond-mat/9609240.
+
+\bibitem{BCKS01}
+C.~Borgs, J.~T.~Chayes, H.~Kesten and J.~Spencer,
+\emph{The birth of the infinite cluster: finite-size scaling in percolation},
+Comm.\ Math.\ Phys.\ \textbf{224} (2001), 153--204. \url{https://doi.org/10.1007/s002200100521} (numbering cited from the authors' version revised in May 2001).
+
+\bibitem{BDC13}
+V.~Beffara and H.~Duminil-Copin,
+\emph{Planar percolation with a glimpse of Schramm--Loewner evolution},
+Probab.\ Surv.\ \textbf{10} (2013), 1--50. \url{https://doi.org/10.1214/11-PS186}; arXiv:1107.0158v3 (page and equation numbers cited from this version).
+
+\bibitem{BK85}
+J.~van den Berg and H.~Kesten,
+\emph{Inequalities with applications to percolation and reliability},
+J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569. \url{https://doi.org/10.2307/3213860}
+
+\bibitem{DMT21}
+H.~Duminil-Copin, I.~Manolescu and V.~Tassion,
+\emph{Near critical scaling relations for planar Bernoulli percolation without differential inequalities},
+preprint, 2021, arXiv:2111.14414.
+
+\bibitem{Gri76}
+G.~R.~Grimmett,
+\emph{On the number of clusters in the percolation model},
+J.\ London Math.\ Soc.\ (2) \textbf{13} (1976), 346--350. \url{https://doi.org/10.1112/jlms/s2-13.2.346}
+
+\bibitem{Gri81}
+G.~R.~Grimmett,
+\emph{On the differentiability of the number of clusters per vertex in the percolation model},
+J.\ London Math.\ Soc.\ (2) \textbf{23} (1981), 372--384. \url{https://doi.org/10.1112/jlms/s2-23.2.372}
+
+\bibitem{Har60}
+T.~E.~Harris,
+\emph{A lower bound for the critical probability in a certain percolation process},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{56} (1960), 13--20. \url{https://doi.org/10.1017/S0305004100034241}
+
+\bibitem{JZG11}
+J.~Jiang, S.~Zhang and T.~Guo,
+\emph{Russo's formula, uniqueness of the infinite cluster, and continuous differentiability of free energy for continuum percolation},
+J.\ Appl.\ Probab.\ \textbf{48} (2011), 597--610. \url{https://doi.org/10.1239/jap/1316796901}
+
+\bibitem{Kes82}
+H.~Kesten,
+\emph{Percolation Theory for Mathematicians},
+Progress in Probability and Statistics~2, Birkh\"auser, Boston, 1982.
+
+\bibitem{Kes87}
+H.~Kesten,
+\emph{Scaling relations for $2$D-percolation},
+Comm.\ Math.\ Phys.\ \textbf{109} (1987), 109--156. \url{https://doi.org/10.1007/BF01205674}
+
+\bibitem{MJZ17}
+S.~Mertens, I.~Jensen and R.~M.~Ziff,
+\emph{Universal features of cluster numbers in percolation},
+Phys.\ Rev.\ E \textbf{96} (2017), 052119. \url{https://doi.org/10.1103/PhysRevE.96.052119}; arXiv:1602.00644.
+
+\bibitem{Nol08}
+P.~Nolin,
+\emph{Near-critical percolation in two dimensions},
+Electron.\ J.\ Probab.\ \textbf{13} (2008), 1562--1623. \url{https://doi.org/10.1214/EJP.v13-565}; arXiv:0711.4948 (numbering cited from this version).
+
+\bibitem{SW01}
+S.~Smirnov and W.~Werner,
+\emph{Critical exponents for two-dimensional percolation},
+Math.\ Res.\ Lett.\ \textbf{8} (2001), 729--744. \url{https://doi.org/10.4310/MRL.2001.v8.n6.a4}
+
+\bibitem{SE64}
+M.~F.~Sykes and J.~W.~Essam,
+\emph{Exact critical percolation probabilities for site and bond problems in two dimensions},
+J.\ Math.\ Phys.\ \textbf{5} (1964), 1117--1127. \url{https://doi.org/10.1063/1.1704215}
+
+\bibitem{Zha20}
+Y.~Zhang,
+\emph{A singularity at the criticality for the free energy in percolation},
+preprint, arXiv:math/0301160v6, 2020.
+
+\bibitem{ZFA97}
+R.~M.~Ziff, S.~R.~Finch and V.~S.~Adamchik,
+\emph{Universality of finite-size corrections to the number of critical percolation clusters},
+Phys.\ Rev.\ Lett.\ \textbf{79} (1997), 3447--3450. \url{https://doi.org/10.1103/PhysRevLett.79.3447}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
